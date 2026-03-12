@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Neo Community Chat</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SERVERS -->
+  <div class="servers" id="servers"></div>
+
+  <!-- CHANNELS -->
+  <div class="channels">
+
+    <div class="server-header">
+      <div class="server-name" id="serverName">Default Community</div>
+      <div class="server-actions">
+        <button class="add-tag-btn" onclick="addTag()">＋</button>
+        <button class="delete-btn" onclick="deleteCommunity()">🗑️</button>
+      </div>
+    </div>
+
+    <div id="channelList"></div>
+
+    <!-- PROFILE BAR -->
+    <div class="profile-bar">
+      <div class="profile-left">
+        <div class="avatar">👤</div>
+        <div class="profile-info">
+          <div id="username">Guest</div>
+          <div class="profile-status" onclick="toggleStatusMenu()">
+            <span id="statusText">Online</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="settings-btn" onclick="editProfile()">⚙</button>
+
+      <div class="status-menu" id="statusMenu">
+        <div onclick="setStatus('Online')">🟢 Online</div>
+        <div onclick="setStatus('Idle')">🟡 Idle</div>
+        <div onclick="setStatus('DND')">🔴 Do Not Disturb</div>
+        <div onclick="setStatus('Offline')">⚫ Offline</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="chat">
+
+    <div class="chat-header">
+      <div class="chat-title">
+        <div id="channel-name"># general</div>
+        <div class="member-count" id="memberCount">online: 1</div>
+      </div>
+
+      <div class="group-actions">
+        <div class="group-menu">
+          <button class="action-btn" onclick="toggleGroupMenu()">⋮</button>
+          <div class="group-dropdown" id="groupDropdown">
+            <div onclick="addMember()">Add Member</div>
+            <div onclick="showAbout()">About</div>
+            <div class="danger" onclick="leaveGroup()">Leave Group</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="chat-input">
+      <input id="msgInput" placeholder="Type a message…" />
+      <button onclick="sendMessage()">➤</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <input id="modalInput" />
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal()">Cancel</button>
+      <button class="modal-btn confirm" onclick="confirmModal()">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHANNEL CONTEXT MENU -->
+<div class="channel-menu" id="channelMenu">
+  <div onclick="renameChannel()">Rename Channel</div>
+  <div class="danger" onclick="deleteChannelFromMenu()">Delete Channel</div>
+</div>
+
+<div id="toastContainer"></div>
+<div id="alertOverlay" class="alert-overlay" style="display:none;">
+  <div class="alert-box">
+    <h3 id="alertTitle">Reminder</h3>
+    <p id="alertMessage"></p>
+    <button onclick="closeAlert()">OK</button>
+  </div>
+</div>
+
+<script src="operation.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>
